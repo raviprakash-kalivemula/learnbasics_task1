@@ -1,72 +1,126 @@
-# Learn Basics Take-Home Task: Image Packing on PDF
+🖼️ Image to PDF Converter (Task 1 – Learn Basics)
+📘 Overview
 
-## Task Overview
+This project is a simple Python program that takes a bunch of images with different sizes and shapes and converts them into a neatly arranged PDF file — while keeping the aspect ratio of each image.
 
-Your goal is to implement a **Python program** that arranges a set of images of **random sizes and shapes** into a PDF in a way that **minimizes the total space used**, while preserving each image's **original aspect ratio**.
+The main goal is to:
 
-This task tests your understanding of:
+Preprocess images (remove transparent background, crop visible area)
 
-- **Rectangle packing algorithms**
-- **Image processing**
-- **PDF generation**
-- **Efficient code design**
+Fit them into pages of a PDF (A4 size)
 
----
+Compress them to reduce overall file size
 
-## Getting Started
+This task helped me understand:
 
-1. **Clone the repository** to your local machine.
+How to work with images using Pillow (PIL)
 
-2. **Create a virtual environment** for the project.
+How to generate PDF files using ReportLab
 
-3. **Install dependencies** from `requirements.txt`.
+How to organize code into functions and make it clean and readable
 
-4. **Generate sample images** using `sample_data_generation.py`.
+🧠 What the Program Does
 
-5. **Read images** from a folder (`input_images/`).  
-   Images may contain **transparent backgrounds** and **random shapes**.
+Takes input images from a folder named input_images/
 
-6. **Preprocess images**:
-   - Remove transparent background (optional for packing optimization)
-   - Crop images to the **bounding box of the visible area**
-   - Preserve **original aspect ratio**
+Removes transparent backgrounds (if any)
 
-7. **Pack images optimally** into pages of a PDF:
-   - Each page can have a **fixed size** (A4, Letter, or configurable)
-   - **Minimize wasted space**
+Crops images to the visible area
 
-8. **Generate a PDF** (`output.pdf`) with all images properly packed.
+Keeps the aspect ratio of images intact
 
-9. **Update the requirements.txt file** with the necessary dependencies.
+Scales and centers each image onto an A4 page
 
-10. **Update README.md** with instructions for running the program.
+Combines all images into a single output.pdf file
 
----
+Optionally compresses images to reduce size
 
-## Starter Files
+🛠️ Requirements
 
-| File | Description | Additional Notes |
-|------|-------------| ---------|
-| `sample_data_generation.py` | Script for generating sample images | Run `python sample_data_generation.py` to generate sample images |
-| `input_images/` | Folder containing generated images | Folder will be created if it doesn't exist when the script is run |
-| `task_1_starter_code.py` | Starter template for implementing the packing algorithm |
-| `README.md` | This file | |
-| `requirements.txt` | List of dependencies required to run the program | Install these in a virtual environment |
----
+You’ll need Python 3.8+ and the following libraries:
 
-## Steps
+Pillow
+reportlab
 
-Follow these steps to get started:
 
-1. Create a virtual environment for the project.
-2. Install dependencies from `requirements.txt`.
-3. Run the `sample_data_generation.py` script to generate sample images.
-4. Edit and implement the task in `task_1_starter_code.py`.
-5. Run your solution to generate the output PDF.
+(They are listed in the requirements.txt file.)
 
-## Bonus Points
+To install everything, simply run:
 
-1. **Optimize image compression** to reduce file size.
-2. **Implement a command-line interface** for running the program.
-3. **Add documentation** to explain the program's functionality.
-4. **Implement error handling** for handling edge cases.
+pip install -r requirements.txt
+
+🚀 How to Run the Program
+
+Follow these simple steps to test and run the project:
+
+Clone the repository
+
+git clone https://github.com/raviprakash-kalivemula/learnbasics_task1.git
+
+
+(Replace with your actual repo link.)
+
+Navigate into the folder
+
+cd learnbasics_task1
+
+
+
+Install dependencies
+
+pip install -r requirements.txt
+
+
+Add your images
+
+Put all the images you want to convert inside the input_images/ folder.
+
+Run the script
+
+python task_1_starter_code.py
+
+
+Check the output
+
+After running, you’ll see output.pdf created in the project folder.
+
+🧩 How the Code Works
+1️⃣ preprocess_image()
+
+Opens the image.
+
+Removes transparent background if present.
+
+Crops the image to the visible area.
+
+Converts to RGB to ensure compatibility.
+
+2️⃣ generate_pdf()
+
+Reads all images from input_images/.
+
+Scales and centers each image to fit on an A4 page.
+
+Draws each image on a new page of the PDF.
+
+Saves the final PDF as output.pdf.
+
+3️⃣ compress_images()
+
+Reduces the file size of images before packing.
+
+Uses a compression level (0–9) where 9 gives the smallest file.
+
+🧪 Example Folder Structure
+learnbasics_task1/
+│
+├── input_images/
+│   ├── image1.png
+│   ├── image2.jpg
+│   └── ...
+│
+├── task_1_starter_code.py
+├── sample_data_generation.py
+├── requirements.txt
+└── README.md
+
