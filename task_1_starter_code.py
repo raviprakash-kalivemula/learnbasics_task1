@@ -12,6 +12,7 @@ def preprocess_image(image_path: str):
 
     Args:
         image_path (str): The Input path of the image
+        
 
     Returns:
         _type_: The preprocessed image
@@ -19,7 +20,16 @@ def preprocess_image(image_path: str):
     # Remove transparent background and crop to visible area or any other preprocessing steps
 
     image = Image.open(image_path)
- 
+    if image.mode == 'RGBA':
+        background = Image.new("RGB", image.size, (255, 255, 255))
+        background.paste(image, mask=image.split()[3])  # 3 is the alpha channel
+        image = background
+    else:
+        image = image.convert("RGB")
+    
+    bbox = image.getbbox()
+    if bbox:
+        image = image.crop(bbox)
     return image
 
 
@@ -35,7 +45,34 @@ def generate_pdf(input_dir: str, output_pdf_path : str, page_size):
     # Write the logic to pack the images into the PDF here
 
     c = canvas.Canvas(output_pdf_path, pagesize=page_size)
+    page_width, page_height = page_size
+    # Get all image files
+    image_files = [f for f in os.listdir(input_dir) if f.lower().endswith(('.png', '.jpg', '.jpeg'))]
     
+    for filename in image_files:
+        image_path = os.path.join(input_dir, filename)
+        
+        img = preprocess_image(image_path)
+        temp_path = os.path.join(input_dir, "temp.jpg")
+        img.save(temp_path)
+        
+        # Get image size
+        img_width, img_height = img.size
+        
+        # Scale image to fit the page (keep aspect ratio)
+        scale = min(page_width / img_width, page_height / img_height)
+        new_width = img_width * scale
+        new_height = img_height * scale
+        
+        # Center the image on the page
+        x = (page_width - new_width) / 2
+        y = (page_height - new_height) / 2
+        
+        # Draw image on the PDF
+        c.drawImage(temp_path, x, y, new_width, new_height)
+        c.showPage()
+
+     
     c.save()
 
 
@@ -51,6 +88,20 @@ def compress_images(input_image_path: str, output_image_path: str, compression_l
         _type_: The path of the compressed image
     """
     # Write the logic to compress the images here
+     # Open the image
+    image = Image.open(input_image_path)
+    
+    # Convert image to RGB (if not already)
+    if image.mode != "RGB":
+        image = image.convert("RGB")
+    
+    # Determine JPEG quality from compression_level
+    # 0 → 100 (best quality, largest file), 9 → 10 (lowest quality, smallest file)
+    quality = max(10, 100 - compression_level * 10)
+    
+    # Save compressed image as JPEG
+    image.save(output_image_path, "JPEG", quality=quality, optimize=True)
+    
 
     return output_image_path
 
